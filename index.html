@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>노지캠핑 지도</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div id="map"></div>
+
+  <!-- 브랜드 -->
+  <div id="brand">
+    <span>⛺</span>
+    <span>노지캠핑 지도</span>
+  </div>
+
+  <!-- 검색 + 필터 -->
+  <div id="search-container">
+    <div id="search-box">
+      <svg class="icon-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input id="search-input" type="text" placeholder="캠핑장 이름 또는 지역 검색" autocomplete="off" />
+      <button id="search-clear" aria-label="지우기">✕</button>
+    </div>
+    <ul id="search-results" hidden></ul>
+
+    <div id="filter-bar">
+      <button class="filter-btn active" data-filter="all">전체</button>
+      <button class="filter-btn" data-filter="fav">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="12" height="12"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        즐겨찾기
+      </button>
+      <button class="filter-btn" data-filter="my">내가 추가</button>
+    </div>
+  </div>
+
+  <!-- 사이드 목록 패널 -->
+  <div id="list-panel">
+    <div id="list-header">
+      <span id="list-count">캠핑장 0곳</span>
+      <button id="list-toggle" aria-label="목록 닫기">✕</button>
+    </div>
+    <ul id="camping-list"></ul>
+  </div>
+  <button id="list-open-btn">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16">
+      <line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/>
+    </svg>
+    목록
+  </button>
+
+  <!-- 하단 힌트 -->
+  <div id="map-hint">지도를 클릭해 캠핑장을 추가하세요</div>
+
+  <!-- 등록 모달 -->
+  <div id="modal-overlay" hidden>
+    <div id="modal">
+      <div id="modal-header">
+        <h2>캠핑장 등록</h2>
+        <button id="modal-close" aria-label="닫기">✕</button>
+      </div>
+
+      <div class="field">
+        <label for="f-name">캠핑장 이름 <span class="req">*</span></label>
+        <input id="f-name" type="text" placeholder="예) 용화산 계곡 노지" />
+      </div>
+      <div class="field">
+        <label for="f-region">지역 <span class="req">*</span></label>
+        <input id="f-region" type="text" placeholder="예) 강원 화천군" />
+      </div>
+      <div class="field">
+        <label for="f-desc">설명</label>
+        <textarea id="f-desc" rows="3" placeholder="지형, 접근성, 특징 등을 자유롭게 입력하세요"></textarea>
+      </div>
+
+      <div class="field">
+        <label>편의시설</label>
+        <div id="tag-group">
+          <label class="tag-check"><input type="checkbox" value="화장실" />🚻 화장실</label>
+          <label class="tag-check"><input type="checkbox" value="수도" />🚰 수도</label>
+          <label class="tag-check"><input type="checkbox" value="계곡" />🏞️ 계곡</label>
+          <label class="tag-check"><input type="checkbox" value="화로대" />🔥 화로대</label>
+          <label class="tag-check"><input type="checkbox" value="주차" />🚗 주차</label>
+          <label class="tag-check"><input type="checkbox" value="펫OK" />🐕 펫OK</label>
+        </div>
+      </div>
+
+      <div class="field coord-field">
+        <div>
+          <label>위도</label>
+          <input id="f-lat" type="text" readonly />
+        </div>
+        <div>
+          <label>경도</label>
+          <input id="f-lng" type="text" readonly />
+        </div>
+      </div>
+
+      <div id="modal-actions">
+        <button id="modal-cancel">취소</button>
+        <button id="modal-submit">등록하기</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

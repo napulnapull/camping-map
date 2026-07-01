@@ -1,0 +1,16 @@
+{
+  "name": "camping-map",
+  "version": "1.0.0",
+  "description": "국내 노지 캠핑장 정보 공유 지도 앱",
+  "scripts": {
+    "sync": "npx cap sync",
+    "ios": "npx cap open ios",
+    "android": "npx cap open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.4.0",
+    "@capacitor/cli": "^8.4.0",
+    "@capacitor/core": "^8.4.0",
+    "@capacitor/ios": "^8.4.0"
+  }
+}
